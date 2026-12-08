@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SONORA — Playlist Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">♫</span><span>SONORA</span></div>
+    <div class="side-label">WORKSPACE</div>
+    <a class="nav-item active" href="/"><span>▦</span> My playlist</a>
+    <div class="sidebar-note"><div class="note-icon">✦</div><b>Your sound, your order.</b><p>A little space for the songs on repeat.</p></div>
+    <div class="side-footer">YOUR MUSIC SPACE<br><span>Made for your moments</span></div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar"><div><span class="eyebrow">YOUR PERSONAL MUSIC SPACE</span><h1>Playlist Studio</h1></div><button class="add-top" id="openModal">＋ Add a song</button></header>
+    <section class="hero">
+      <div class="hero-copy"><span class="eyebrow light">MADE FOR YOUR MOMENTS</span><h2>Every song has<br><em>its place.</em></h2><p>Build a playlist, move through your favorites, and keep the rhythm going.</p></div>
+      <div class="hero-art"><div class="disc"><div class="disc-center">S</div></div><div class="art-spark">✳</div></div>
+      <div class="hero-glow"></div>
+    </section>
+    <section class="content-grid">
+      <div class="playlist-panel">
+        <div class="section-heading"><div><span class="eyebrow">YOUR COLLECTION</span><h3>Current playlist <span id="songCount" class="count">0</span></h3></div><div class="search-wrap">⌕ <input id="searchInput" placeholder="Search songs..."></div></div>
+        <div class="table-head"><span>#</span><span>TITLE</span><span>ARTIST</span><span></span></div>
+        <div id="songList" class="song-list"><div class="empty-state"><div class="empty-note">♫</div><b>Your playlist is waiting.</b><p>Add an audio file to get started.</p></div></div>
+      </div>
+      <aside class="now-card">
+        <span class="eyebrow">NOW PLAYING</span>
+        <div class="cover" id="cover"><span>♫</span></div>
+        <div class="now-title" id="nowTitle">Nothing playing yet</div><div class="now-artist" id="nowArtist">Choose a song from your playlist</div>
+        <audio id="audio" preload="metadata"></audio>
+        <div class="progress-row"><span id="currentTime">0:00</span><input id="progress" type="range" min="0" max="100" value="0"><span id="duration">0:00</span></div>
+        <div class="player-controls">
+          <button id="shuffleBtn" class="mode-btn" aria-label="Shuffle" title="Shuffle">⤨</button>
+          <button id="prevBtn" aria-label="Previous" title="Previous">|◀</button>
+          <button class="play-btn" id="playBtn" aria-label="Play">▶</button>
+          <button id="nextBtn" aria-label="Next" title="Next">▶|</button>
+          <button id="repeatBtn" class="mode-btn" aria-label="Repeat" title="Repeat">↻</button>
+        </div>
+        <div class="volume-row"><span>−</span><input id="volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume"><span>＋</span></div>
+        <div class="player-foot"><span>♪ YOUR MUSIC</span><span>SONORA PLAYER</span></div>
+      </aside>
+    </section>
+    <footer class="main-footer">SONORA <span>•</span> YOUR PERSONAL MUSIC SPACE</footer>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modal">
+  <form class="modal" id="addForm">
+    <button type="button" class="close-modal" id="closeModal">×</button>
+    <span class="eyebrow">GROW YOUR COLLECTION</span><h3>Add a song</h3><p class="modal-desc">Choose an audio file from your computer.</p>
+    <label>SONG TITLE<input name="title" required placeholder="e.g. Midnight City"></label>
+    <label>ARTIST<input name="artist" placeholder="e.g. M83"></label>
+    <label class="file-label">AUDIO FILE<input name="audio" type="file" accept=".mp3,.wav,.ogg,.m4a,audio/*" required></label>
+    <label class="file-label">COVER IMAGE <span class="optional">(optional)</span><input name="cover" type="file" accept=".png,.jpg,.jpeg,.webp,image/*"></label>
+    <button class="submit-btn" type="submit">Add to playlist <span>→</span></button>
+    <div class="form-message" id="formMessage"></div>
+  </form>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
