@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SONORA — Your music space</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="brand-mark">S</span><span>SONORA<small>YOUR MUSIC SPACE</small></span></a>
+    <div class="nav-label">YOUR MUSIC</div>
+    <button class="nav-item active" id="libraryNav"><span>▦</span> Library <span class="nav-count" id="libraryCount">0</span></button>
+    <div class="nav-label playlist-label">PLAYLISTS</div>
+    <div id="playlistNavList" class="playlist-nav-list"></div>
+    <button class="create-playlist-btn" id="createPlaylistBtn">＋ Create playlist</button>
+    <div class="sidebar-bottom"><div class="mini-note">A little more music.<br><b>A little more you.</b></div><span class="version">SONORA · LOCAL PLAYER</span></div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><div><span class="eyebrow">YOUR PERSONAL COLLECTION</span><h1 id="pageTitle">Good music, <em>good mood.</em></h1></div>
+      <button class="primary-btn" id="openModal"><span>＋</span> Add a song</button></header>
+    <section class="hero" id="hero">
+      <div class="hero-copy"><span class="eyebrow light">THE SOUNDTRACK IS YOURS</span><h2>Make room for<br><em>what moves you.</em></h2>
+        <p id="heroMessage">Your library keeps every song you upload. Build playlists from your collection.</p>
+        <button class="hero-btn" id="heroAdd">Add your first song <span>↗</span></button></div>
+      <div class="hero-art"><div class="disc"><div class="disc-center">S</div></div><span class="art-caption">SIDE A · YOUR COLLECTION</span></div>
+      <div class="hero-grain"></div>
+    </section>
+    <section class="playlist-cover-section" id="playlistCoverSection" hidden>
+      <div class="playlist-cover-art" id="playlistCoverArt"><span class="playlist-cover-fallback">♫</span></div>
+      <div class="playlist-cover-info">
+        <span class="eyebrow light">YOUR PLAYLIST</span>
+        <h2 id="playlistCoverName">Playlist</h2>
+        <p id="playlistCoverCount">0 songs</p>
+        <button class="cover-upload-btn" id="uploadPlaylistCoverBtn" type="button">＋ Add cover photo</button>
+        <input id="playlistCoverInput" type="file" accept=".png,.jpg,.jpeg,.webp,.gif,image/*" hidden>
+      </div>
+    </section>
+    <section class="library-section">
+      <div class="section-heading"><div><span class="eyebrow" id="sectionEyebrow">ALL YOUR MUSIC</span><h2 id="collectionTitle">Library <span id="songCount">0</span></h2></div>
+        <div class="collection-actions"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search songs or artists…"></label><button class="small-action" id="renamePlaylistBtn" hidden>Rename</button><button class="small-action danger" id="deletePlaylistBtn" hidden>Delete</button></div></div>
+      <div class="table-wrap"><table><thead><tr><th class="num">#</th><th>TITLE</th><th>ARTIST</th><th>ADDED</th><th class="row-actions-head"></th></tr></thead><tbody id="songRows"><tr><td colspan="5" class="empty">Your library is waiting for its first track.</td></tr></tbody></table></div>
+      <p class="library-hint" id="libraryHint">Your Library stores every uploaded song. Add tracks to any playlist without duplicating the audio file.</p>
+    </section>
+    <footer>MADE FOR THE LOVE OF MUSIC <span>✳</span></footer>
+  </main>
+  <aside class="player-panel">
+    <div class="panel-top"><span class="eyebrow">NOW PLAYING</span><span class="live-dot"></span></div>
+    <div class="cover-wrap"><div class="cover-placeholder" id="coverPlaceholder"><span>♫</span><small>SONORA</small></div><img id="coverImage" alt="Album cover" hidden></div>
+    <div class="track-meta"><span class="eyebrow">CURRENT TRACK</span><h2 id="nowTitle">Nothing playing</h2><p id="nowArtist">Choose a song from your library</p></div>
+    <audio id="audioPlayer" preload="metadata"></audio>
+    <div class="progress-area"><div class="time-row"><span id="currentTime">0:00</span><span id="duration">0:00</span></div><input id="progress" type="range" min="0" max="100" value="0"></div>
+    <div class="controls"><button class="icon-btn" id="shuffleBtn" title="Shuffle off" aria-label="Shuffle">⤨</button><button class="icon-btn" id="prevBtn" title="Previous" aria-label="Previous">|◀</button><button class="play-btn" id="playBtn" title="Play" aria-label="Play">▶</button><button class="icon-btn" id="nextBtn" title="Next" aria-label="Next">▶|</button><button class="icon-btn" id="repeatBtn" title="Repeat off" aria-label="Repeat">↻</button></div>
+    <div class="volume-row"><span>◖</span><input id="volume" type="range" min="0" max="1" step="0.01" value="0.8"><span>◗</span></div>
+    <div class="player-foot"><span id="playerContext">SONORA PLAYER</span><span>♪ &nbsp; LOCAL AUDIO</span></div>
+  </aside>
+</div>
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="close-btn" id="closeModal" aria-label="Close">×</button><span class="eyebrow">GROW YOUR COLLECTION</span><h2 id="modalTitle">Add a new <em>track.</em></h2>
+    <form id="songForm"><input type="hidden" name="playlist_id" id="uploadPlaylistId"><label>Song title<input name="title" required maxlength="120" placeholder="e.g. Dreams"></label>
+      <label>Artist<input name="artist" maxlength="120" placeholder="e.g. Fleetwood Mac"></label>
+      <div class="file-field">
+        <span class="file-field-title">AUDIO FILE <span class="required-tag">REQUIRED</span></span>
+        <div class="file-picker-row">
+          <label class="file-picker-btn" for="audioFileInput">Choose audio</label>
+          <span class="file-name" id="audioFileName">No file selected</span>
+        </div>
+        <input class="visually-hidden-file" id="audioFileInput" type="file" name="audio" required accept=".mp3,.wav,.ogg,.m4a,.aac,.flac,audio/*">
+      </div>
+      <div class="file-field">
+        <span class="file-field-title">COVER IMAGE <span class="optional">OPTIONAL</span></span>
+        <div class="file-picker-row">
+          <label class="file-picker-btn secondary-file-btn" for="coverFileInput">Choose image</label>
+          <span class="file-name" id="coverFileName">No image selected</span>
+        </div>
+        <input class="visually-hidden-file" id="coverFileInput" type="file" name="cover" accept=".png,.jpg,.jpeg,.webp,.gif,image/*">
+        <label class="remove-cover-option" id="removeCoverField" hidden><input type="checkbox" id="removeCoverInput" name="remove_cover" value="true"> Remove current cover image</label>
+      </div>
+      <p class="form-error" id="formError" aria-live="polite"></p><button class="primary-btn submit-btn" id="songSubmitBtn" type="submit">Add to Library <span>↗</span></button>
+    </form>
+  </section>
+</div>
+<div class="modal-backdrop" id="playlistModalBackdrop" hidden>
+  <section class="modal playlist-modal" role="dialog" aria-modal="true" aria-labelledby="playlistModalTitle">
+    <button class="close-btn" id="closePlaylistModal" type="button" aria-label="Close">×</button>
+    <span class="eyebrow">YOUR PERSONAL COLLECTION</span>
+    <h2 id="playlistModalTitle">Create a <em>playlist.</em></h2>
+    <p class="playlist-modal-copy" id="playlistModalDescription">Give this playlist a name to get started.</p>
+    <form id="playlistForm">
+      <label for="playlistNameInput">PLAYLIST NAME</label>
+      <input id="playlistNameInput" name="name" type="text" maxlength="60" required placeholder="e.g. Late Night Drive" autocomplete="off">
+      <p class="form-error" id="playlistFormError" aria-live="polite"></p>
+      <div class="playlist-modal-actions">
+        <button class="secondary-btn" id="cancelPlaylistModal" type="button">Cancel</button>
+        <button class="primary-btn" id="savePlaylistBtn" type="submit">Create playlist <span>↗</span></button>
+      </div>
+    </form>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>

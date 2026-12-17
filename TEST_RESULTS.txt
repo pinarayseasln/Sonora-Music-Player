@@ -1,0 +1,1 @@
+SONORA automated test suite\n==========================\n19 tests passed.\nCoverage includes database connection handling, persistence, upload validation, song routes, playlist creation/renaming/deletion constraints, playlist membership, Library separation, restart loading, and data structure operations.\nJavaScript syntax validation: node --check static/app.js — passed.\n

@@ -1,0 +1,11 @@
+
+.venv/
+__pycache__/
+*.py[cod]
+.env
+sonora.db
+*.db
+uploads/*
+!uploads/.gitkeep
+.pytest_cache/
+.DS_Store
